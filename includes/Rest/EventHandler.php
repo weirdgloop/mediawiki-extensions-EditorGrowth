@@ -56,8 +56,13 @@ class EventHandler extends SimpleHandler {
 
 		$experiments = Experiments::getEnabled( $this->config );
 		$rows = [];
-		foreach ( $events as [ 'experiment' => $name, 'bucket' => $bucket, 'action' => $action, 'metadata' => $metadata ] ) {
+		foreach ( $events as $event ) {
+			$name = $event['experiment'];
+			$bucket = $event['bucket'];
+			$action = $event['action'];
+			$metadata = $event['metadata'] ?? null;
 			$spec = $experiments[$name] ?? null;
+
 			if ( isset( $spec['buckets'][$bucket] ) && isset( $spec['actions'][$action] ) ) {
 				$rows[] = [
 					'ege_experiment' => $name,

@@ -3,4 +3,4 @@
 -- Do not modify this file directly.
 -- See https://www.mediawiki.org/wiki/Manual:Schema_changes
 ALTER TABLE /*_*/editorgrowth_event
-  ADD ege_metadata LONGTEXT DEFAULT NULL;
+  ADD ege_metadata TEXT DEFAULT NULL;

@@ -9,7 +9,7 @@ CREATE TABLE /*_*/editorgrowth_event (
   ege_bucket VARBINARY(32) NOT NULL,
   ege_action VARBINARY(32) NOT NULL,
   ege_timestamp BINARY(14) NOT NULL,
-  ege_metadata LONGTEXT DEFAULT NULL,
+  ege_metadata TEXT DEFAULT NULL,
   INDEX ege_experiment_identifier (ege_experiment, ege_identifier),
   PRIMARY KEY(ege_id)
 ) /*$wgDBTableOptions*/;
