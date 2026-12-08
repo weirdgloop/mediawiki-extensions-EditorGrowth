@@ -6,7 +6,7 @@ CREATE TABLE /*_*/editorgrowth_event (
   ege_id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
   ege_experiment BLOB NOT NULL, ege_identifier BLOB NOT NULL,
   ege_bucket BLOB NOT NULL, ege_action BLOB NOT NULL,
-  ege_timestamp BLOB NOT NULL
+  ege_timestamp BLOB NOT NULL, ege_metadata CLOB DEFAULT NULL
 );
 
 CREATE INDEX ege_experiment_identifier ON /*_*/editorgrowth_event (ege_experiment, ege_identifier);

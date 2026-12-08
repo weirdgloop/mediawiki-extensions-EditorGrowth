@@ -9,6 +9,7 @@ CREATE TABLE editorgrowth_event (
   ege_bucket TEXT NOT NULL,
   ege_action TEXT NOT NULL,
   ege_timestamp TIMESTAMPTZ NOT NULL,
+  ege_metadata TEXT DEFAULT NULL,
   PRIMARY KEY(ege_id)
 );
 

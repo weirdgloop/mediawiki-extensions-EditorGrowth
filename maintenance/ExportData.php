@@ -40,7 +40,8 @@ class ExportData extends Maintenance {
 					'ege_identifier',
 					'ege_bucket',
 					'ege_action',
-					'ege_timestamp'
+					'ege_timestamp',
+					'ege_metadata'
 				]
 			)->from( 'editorgrowth_event' )->orderBy( 'ege_id' )->caller( __METHOD__ );
 		if ( $experiment !== null ) {
@@ -55,6 +56,7 @@ class ExportData extends Maintenance {
 				'ege_bucket' => $row->ege_bucket,
 				'ege_action' => $row->ege_action,
 				'ege_timestamp' => self::iso( $row->ege_timestamp ),
+				'ege_metadata' => $row->ege_metadata
 			];
 		}
 

@@ -1,0 +1,144 @@
+{
+    "comment": "Add ege_metadata for logging arbitrary data",
+    "before": {
+		"name": "editorgrowth_event",
+		"comment": "Log events such as clicks",
+		"columns": [
+			{
+				"name": "ege_id",
+				"type": "bigint",
+				"options": {
+					"notnull": true,
+					"unsigned": true,
+					"autoincrement": true
+				}
+			},
+			{
+				"name": "ege_experiment",
+				"type": "binary",
+				"options": {
+					"notnull": true,
+					"length": 64
+				}
+			},
+			{
+				"name": "ege_identifier",
+				"type": "binary",
+				"options": {
+					"notnull": true,
+					"length": 16
+				}
+			},
+			{
+				"name": "ege_bucket",
+				"type": "binary",
+				"options": {
+					"notnull": true,
+					"length": 32
+				}
+			},
+			{
+				"name": "ege_action",
+				"type": "binary",
+				"options": {
+					"notnull": true,
+					"length": 32
+				}
+			},
+			{
+				"name": "ege_timestamp",
+				"type": "mwtimestamp",
+				"options": {
+					"notnull": true
+				}
+			}
+		],
+		"indexes": [
+			{
+				"name": "ege_experiment_identifier",
+				"columns": [
+					"ege_experiment",
+					"ege_identifier"
+				],
+				"unique": false
+			}
+		],
+		"pk": [
+			"ege_id"
+		]
+    },
+    "after": {
+		"name": "editorgrowth_event",
+		"comment": "Log events such as clicks",
+		"columns": [
+			{
+				"name": "ege_id",
+				"type": "bigint",
+				"options": {
+					"notnull": true,
+					"unsigned": true,
+					"autoincrement": true
+				}
+			},
+			{
+				"name": "ege_experiment",
+				"type": "binary",
+				"options": {
+					"notnull": true,
+					"length": 64
+				}
+			},
+			{
+				"name": "ege_identifier",
+				"type": "binary",
+				"options": {
+					"notnull": true,
+					"length": 16
+				}
+			},
+			{
+				"name": "ege_bucket",
+				"type": "binary",
+				"options": {
+					"notnull": true,
+					"length": 32
+				}
+			},
+			{
+				"name": "ege_action",
+				"type": "binary",
+				"options": {
+					"notnull": true,
+					"length": 32
+				}
+			},
+			{
+				"name": "ege_timestamp",
+				"type": "mwtimestamp",
+				"options": {
+					"notnull": true
+				}
+			},
+			{
+				"name": "ege_metadata",
+				"type": "text",
+                "options": {
+                    "notnull": false
+                }
+			}
+		],
+		"indexes": [
+			{
+				"name": "ege_experiment_identifier",
+				"columns": [
+					"ege_experiment",
+					"ege_identifier"
+				],
+				"unique": false
+			}
+		],
+		"pk": [
+			"ege_id"
+		]
+    }
+}

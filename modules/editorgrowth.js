@@ -108,7 +108,7 @@
 			for ( const [ action, selector ] of Object.entries( experiment.actions ) ) {
 				if ( !sent[ name + action ] && event.target.closest( selector ) ) {
 					sent[ name + action ] = true;
-					events.push( { experiment: name, bucket: store.buckets[ name ], action } );
+					events.push( { experiment: name, bucket: store.buckets[ name ], action, metadata: window._cfRay } );
 				}
 			}
 		}

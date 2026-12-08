@@ -50,6 +50,13 @@
 				"options": {
 					"notnull": true
 				}
+			},
+			{
+				"name": "ege_metadata",
+				"type": "text",
+				"options": {
+                    "notnull": false
+                }
 			}
 		],
 		"indexes": [

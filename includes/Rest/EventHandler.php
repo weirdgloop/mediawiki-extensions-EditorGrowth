@@ -56,7 +56,7 @@ class EventHandler extends SimpleHandler {
 
 		$experiments = Experiments::getEnabled( $this->config );
 		$rows = [];
-		foreach ( $events as [ 'experiment' => $name, 'bucket' => $bucket, 'action' => $action ] ) {
+		foreach ( $events as [ 'experiment' => $name, 'bucket' => $bucket, 'action' => $action, 'metadata' => $metadata ] ) {
 			$spec = $experiments[$name] ?? null;
 			if ( isset( $spec['buckets'][$bucket] ) && isset( $spec['actions'][$action] ) ) {
 				$rows[] = [
@@ -65,6 +65,7 @@ class EventHandler extends SimpleHandler {
 					'ege_bucket' => $bucket,
 					'ege_action' => $action,
 					'ege_timestamp' => $now,
+					'ege_metadata' => $metadata
 				];
 			}
 		}
@@ -96,7 +97,7 @@ class EventHandler extends SimpleHandler {
 						'experiment' => 'string',
 						'bucket' => 'string',
 						'action' => 'string',
-					] ) ) + [ 'maxItems' => 10 ],
+					], [ 'metadata' => 'string' ] ) ) + [ 'maxItems' => 10 ],
 			],
 		];
 	}
